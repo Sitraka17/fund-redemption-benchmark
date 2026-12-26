@@ -1,0 +1,54 @@
+# Protocol
+
+Written on 26 December 2026, before any score was computed.
+
+## Question
+
+How much money can the investors of a fund take out during the next 5 trading days?
+Which method gives an honest 95 % and 99 % limit on days it has never seen?
+And is it better to look at one fund alone, or to learn from similar funds together?
+
+## Data
+
+Daily reports of Brazilian funds, published by the CVM under the Open Database License, from 2018.
+I use Brazil because I found no free daily redemptions, fund by fund, for Luxembourg or France.
+So the numbers are not a calibration for a European fund. Only the comparison of methods can travel, and this has to be tested.
+
+## What is forecast
+
+Redemptions of the next 5 trading days divided by the net assets of today.
+One forecast per fund every 5 trading days, so the periods never overlap.
+
+## Funds kept
+
+Known on the day of the forecast only: at least 50 investors, at least 10 million reais, at least 250 trading days of history.
+Every fund removed and every impossible value is counted in the data report. No fund is named in the results.
+
+## Periods
+
+- 2018 to 2019: first history.
+- 2020 to 2023: development. I can look at it and choose the settings.
+- 2024 to 2026: final test. Computed once, after the settings are frozen in a commit.
+
+## Methods
+
+1. History of the fund alone.
+2. History of all the funds of the same class.
+3. History of the class, scaled by the recent redemptions of the fund. This is the rule to beat.
+4. Machine learning: gradient boosting on quantiles, with a correction made on past data only.
+
+## Scores
+
+- Quantile loss, the main score, at 95 % first and 99 % second.
+- Share of periods above the limit: it must be near 5 % and 1 %, also in March 2020.
+- Funds move together, so the uncertainty comes from a bootstrap on blocks of dates, not on funds.
+
+## When I stop
+
+- Data: more than 20 % of the net assets must be dropped to get believable numbers.
+- Machine learning: it must reduce the 95 % loss by at least 3 % against the best simple method, with an interval that excludes zero. If not, I write that the simple rule is enough.
+
+## Known limits
+
+- The report gives the day when the redemption is booked. In a fund with a long notice period, the manager already knows part of it.
+- Closest work: github.com/abqgabrielde-maker/fund-redemption-stress-test, on the same data, by class of funds and with extreme value models. This project compares forecasts fund by fund.
