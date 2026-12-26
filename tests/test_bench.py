@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from bench.methods import learned, own, pooled, recent, table, upper
+from bench.methods import corrected, learned, own, pooled, recent, table, upper
 from bench.score import gain, loss
 
 
@@ -19,7 +19,7 @@ def d():
 def forecasts(d, level=0.95):
     s = {"own": own(d, level), "class": pooled(d, level), "scaled": pooled(d, level, recent(d, 12, 0.2))}
     x, _ = table(d, s)
-    return {**s, "ml": learned(d, x, level, [2021], trees=30)}
+    return {**s, "mix": corrected(d, 0.5 * s["own"] + 0.5 * s["scaled"], level, [2021]), "ml": learned(d, x, level, [2021], trees=30)}
 
 
 def test_nobody_sees_the_future(d):

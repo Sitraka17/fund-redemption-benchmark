@@ -52,3 +52,7 @@ Every fund removed and every impossible value is counted in the data report. No 
 
 - The report gives the day when the redemption is booked. In a fund with a long notice period, the manager already knows part of it.
 - Closest work: github.com/abqgabrielde-maker/fund-redemption-stress-test, on the same data, by class of funds and with extreme value models. This project compares forecasts fund by fund.
+
+## Changes
+
+- 26 December 2026, after the first development scores and before the final test: I added mixes of the simple methods, with the same correction as machine learning. Without them the comparison was too easy for machine learning. I also added tables by group of funds, and one machine learning model that sees only the past redemptions.

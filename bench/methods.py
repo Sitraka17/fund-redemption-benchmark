@@ -51,6 +51,18 @@ def recent(d, half_life, share):
     return out
 
 
+def corrected(d, q, level, years, calibration=26):
+    """The correction given to machine learning, for a simple forecast."""
+    y, out = d["y"], np.full(d["y"].shape, np.nan, "float32")
+    for year in years:
+        now = np.flatnonzero(d["days"].year == year)
+        cal = np.arange(now[0] - calibration, now[0])
+        ok = d["keep"][:, cal] & ~np.isnan(y[:, cal]) & ~np.isnan(q[:, cal])
+        factor = upper((y[:, cal][ok] / np.maximum(q[:, cal][ok], 1e-4))[None], level)[0]
+        out[:, now] = np.clip(np.maximum(q[:, now], 1e-4) * factor, 0, 1)
+    return out
+
+
 def table(d, simple):
     """What the machine learning can see on the forecast day."""
     y = d["y"]
