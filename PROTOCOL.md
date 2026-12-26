@@ -66,3 +66,4 @@ Every fund removed and every impossible value is counted in the data report. No 
   - One main test: 95 % loss, one machine learning model against one simple rule, both named before. Success is a gain of at least 3 % and an interval by blocks of 8 dates that stays above zero. All the rest is description.
   - The rule of 20 % of the net assets is about lines dropped because they are wrong, not about funds outside the question.
   - The CVM describes the redemptions as paid on the day. A part can be known by the manager before. So this is a forecast of money going out, not of the decision of the investors.
+- 27 December 2026, frozen before the final test. Main test: at 95 %, "Machine learning, big" against "Mix, 30% fund alone" on 2024 to 2026. The settings are in `FROZEN` in `bench/run.py`. On 2020 to 2023 the gain was 4.5 % (3.6 to 5.4). In the rehearsal on 2022 and 2023 it was 3.8 % (3.2 to 4.4). The final test runs once.

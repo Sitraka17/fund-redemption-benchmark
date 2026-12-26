@@ -1,0 +1,452 @@
+[
+ {
+  "file": "inf_diario_fi_2018.zip",
+  "bytes": 72971605,
+  "sha256": "64ad6af1f54ca530858190c96ed6df3eaa2b234f6d0060271ba364f6b6dc62eb",
+  "rows": 3589065
+ },
+ {
+  "file": "inf_diario_fi_2019.zip",
+  "bytes": 80860413,
+  "sha256": "e3c66f72c12ebe1f4bcaf29af0c6087cad01f3f0ac6c6b7ced0a5fb72eeb0343",
+  "rows": 3936054
+ },
+ {
+  "file": "inf_diario_fi_2020.zip",
+  "bytes": 93345679,
+  "sha256": "d009ec5165b949113ed9ebb94292c58b6486540e86acfd824e75d4c48de0f517",
+  "rows": 4491389
+ },
+ {
+  "file": "inf_diario_fi_202101.zip",
+  "bytes": 8097571,
+  "sha256": "7e126ef6a41e7d67d3298ee886cef076ad93806cd449417c56e3ee6c5503d9f1",
+  "rows": 389625
+ },
+ {
+  "file": "inf_diario_fi_202102.zip",
+  "bytes": 7434313,
+  "sha256": "75337e210e070187ce4c6c4139536cfebd3e2e8f5171692336488f1d1baaf70d",
+  "rows": 355168
+ },
+ {
+  "file": "inf_diario_fi_202103.zip",
+  "bytes": 9582662,
+  "sha256": "669f60d718c900a70610d53c05e2c06d2c8cfdd1e41d003f66ee00b949e20498",
+  "rows": 460407
+ },
+ {
+  "file": "inf_diario_fi_202104.zip",
+  "bytes": 8472675,
+  "sha256": "a4840d1aa52bc9d199abe3b0b20ad8906357062e40c8de3f1e8c0305c35a20f5",
+  "rows": 407176
+ },
+ {
+  "file": "inf_diario_fi_202105.zip",
+  "bytes": 9069165,
+  "sha256": "754a28524091266b50a66509d7419ce06a97fe4a28a4e284320b4b151764b81b",
+  "rows": 434213
+ },
+ {
+  "file": "inf_diario_fi_202106.zip",
+  "bytes": 9141547,
+  "sha256": "3002365d5f4239cfdf69f772653734b6b649215a4c4657c5fa6da74bff7ed463",
+  "rows": 441178
+ },
+ {
+  "file": "inf_diario_fi_202107.zip",
+  "bytes": 9763079,
+  "sha256": "173d9c1197de5a091ab7c8e2d63237ea0e919a66ff50b9b9ec0a3290dcd2c80a",
+  "rows": 469766
+ },
+ {
+  "file": "inf_diario_fi_202108.zip",
+  "bytes": 9930006,
+  "sha256": "d2eb3dd154a8e12be0c8e299a2b9faf620d5b0dd084ee3dd27829f9833e19960",
+  "rows": 476411
+ },
+ {
+  "file": "inf_diario_fi_202109.zip",
+  "bytes": 9594150,
+  "sha256": "61b92259f1a31cf3707ad19e7c2e19dc6b32a2ecb8055aacc230015befc4b02e",
+  "rows": 460276
+ },
+ {
+  "file": "inf_diario_fi_202110.zip",
+  "bytes": 9295337,
+  "sha256": "4d5c877e1c2437aac98b310daaa8d78c6891d8bc7ece4f8841af664a94051fc3",
+  "rows": 443413
+ },
+ {
+  "file": "inf_diario_fi_202111.zip",
+  "bytes": 9395999,
+  "sha256": "02665675d105fb05f517f3a6ca5e0d7b4b578edd6adfa88712d6af9c7488558e",
+  "rows": 448543
+ },
+ {
+  "file": "inf_diario_fi_202112.zip",
+  "bytes": 10734543,
+  "sha256": "f7d2beaa5468937625d64fbe39221ef744c58adf7d28d13946bc32b8b7dee686",
+  "rows": 522539
+ },
+ {
+  "file": "inf_diario_fi_202201.zip",
+  "bytes": 9956322,
+  "sha256": "f61c480e4e40d441c2049394af01e1bf32cd2b1f125e1a23fab53b8d287866e6",
+  "rows": 480909
+ },
+ {
+  "file": "inf_diario_fi_202202.zip",
+  "bytes": 9069673,
+  "sha256": "64aac6d7a196a7ab7851d367fec0d120b7db9456ffe38faf8d225eef2d5e9ed4",
+  "rows": 437388
+ },
+ {
+  "file": "inf_diario_fi_202203.zip",
+  "bytes": 10640355,
+  "sha256": "2721b4d4da6ce4550ca09f69364cda8c31f070eeb98b190379c2951ecb93a682",
+  "rows": 509156
+ },
+ {
+  "file": "inf_diario_fi_202204.zip",
+  "bytes": 9198774,
+  "sha256": "a84848f311197140bfc108c58596bbeb901060a350b98edb46353817cb45d097",
+  "rows": 442702
+ },
+ {
+  "file": "inf_diario_fi_202205.zip",
+  "bytes": 10690070,
+  "sha256": "46a378829c42dfda22d2fb81b9fc1984b7535b9657c1e4cfe77d0dd780814c1b",
+  "rows": 515505
+ },
+ {
+  "file": "inf_diario_fi_202206.zip",
+  "bytes": 10249585,
+  "sha256": "938f5e1b62be41e7c2b2111cda9caa9763ef56d380a4e28f519d94dd7ed8cf50",
+  "rows": 496430
+ },
+ {
+  "file": "inf_diario_fi_202207.zip",
+  "bytes": 10315604,
+  "sha256": "12ddd052e139960e1b8c4e7f5346d1cc6fcc76b2355c3677e40008d5bcddcb65",
+  "rows": 500546
+ },
+ {
+  "file": "inf_diario_fi_202208.zip",
+  "bytes": 11396104,
+  "sha256": "bec127a65e931f7806aedd0e8f6b5f5281e4ec4bb751f4feb2ea23cdae78ff22",
+  "rows": 551185
+ },
+ {
+  "file": "inf_diario_fi_202209.zip",
+  "bytes": 10454024,
+  "sha256": "6b7938269da9bc4883bb7f69a86f886f34463a2db6a5d3361b5217c0d8442134",
+  "rows": 506331
+ },
+ {
+  "file": "inf_diario_fi_202210.zip",
+  "bytes": 10030015,
+  "sha256": "74cdd1c3fff3dbcb185a55413797c464de252d94743459fc42c35a8ca5b52faf",
+  "rows": 485486
+ },
+ {
+  "file": "inf_diario_fi_202211.zip",
+  "bytes": 10119984,
+  "sha256": "d01c968dc2daa8ccff89aa970ba31429badd0752b801def25a4826db937d315f",
+  "rows": 488756
+ },
+ {
+  "file": "inf_diario_fi_202212.zip",
+  "bytes": 11060247,
+  "sha256": "ba55db7308a89775b83f389af24aa79bcbc37ad7fde9da9fa4d515e493e9dcea",
+  "rows": 539894
+ },
+ {
+  "file": "inf_diario_fi_202301.zip",
+  "bytes": 11131625,
+  "sha256": "f912b5324c304b655b22810322c5450cc2f2b2848b25731e7c99d6435fd5751e",
+  "rows": 542278
+ },
+ {
+  "file": "inf_diario_fi_202302.zip",
+  "bytes": 9157099,
+  "sha256": "8e4fcc3f19293fdaf1a2c9e4306f016a9168a123c79fe345ccb51864c47f1a16",
+  "rows": 444372
+ },
+ {
+  "file": "inf_diario_fi_202303.zip",
+  "bytes": 11640990,
+  "sha256": "40de87ee0ab90a06a63362a1705a3b676cec33c4fee490f8207ca629c397901e",
+  "rows": 568942
+ },
+ {
+  "file": "inf_diario_fi_202304.zip",
+  "bytes": 9208651,
+  "sha256": "27f011e92ffaa389281107ab3df355f4eaedb00b291ac44c262e97f678a18b7c",
+  "rows": 447645
+ },
+ {
+  "file": "inf_diario_fi_202305.zip",
+  "bytes": 11242127,
+  "sha256": "6a942536c6e09babb447ffc2ff04df044ff2872ad992204e69e446620c03c371",
+  "rows": 548579
+ },
+ {
+  "file": "inf_diario_fi_202306.zip",
+  "bytes": 10793783,
+  "sha256": "441afc29f46c7819f9c11e451a1179ef7d7ef12227defdc92ba84d0dcdf4cee9",
+  "rows": 525127
+ },
+ {
+  "file": "inf_diario_fi_202307.zip",
+  "bytes": 10801959,
+  "sha256": "316105daa0bc9a0afe0589ec97e8ae51ab52e6a97bf5cdc5b61fd4434629cc8c",
+  "rows": 526682
+ },
+ {
+  "file": "inf_diario_fi_202308.zip",
+  "bytes": 11825307,
+  "sha256": "bec39e851dc546e70fd88bda065cf2fb15a968e0ad1e0027b0841b0fd4512022",
+  "rows": 578756
+ },
+ {
+  "file": "inf_diario_fi_202309.zip",
+  "bytes": 10364772,
+  "sha256": "641124975286ffa40b10b35c318aac9944124d39a8cc39bef09bf23c76441f3b",
+  "rows": 505652
+ },
+ {
+  "file": "inf_diario_fi_202310.zip",
+  "bytes": 11021823,
+  "sha256": "d3b40f95349e299b75c17c1d3872c2054d7d62aedc81fdb627984aeb8d30b0a5",
+  "rows": 537581
+ },
+ {
+  "file": "inf_diario_fi_202311.zip",
+  "bytes": 10523104,
+  "sha256": "566841e6660c7b2545b3f745898671134982b1c78182e3dce531b261747475b7",
+  "rows": 511280
+ },
+ {
+  "file": "inf_diario_fi_202312.zip",
+  "bytes": 10619145,
+  "sha256": "d91aabc51b89e89998c00fe176da656e1bf6d179e58ab81ac292edeb05c19854",
+  "rows": 514295
+ },
+ {
+  "file": "inf_diario_fi_202401.zip",
+  "bytes": 11565021,
+  "sha256": "7f5e2418df5bf99becd90d39c623eeb650fffefcea9b8b8dda8817d0353e9275",
+  "rows": 567834
+ },
+ {
+  "file": "inf_diario_fi_202402.zip",
+  "bytes": 10043442,
+  "sha256": "1fa01711c44a3343cc7fd8f52389c3773c3cb4fb55424d5b45770dd0eb232a6b",
+  "rows": 491206
+ },
+ {
+  "file": "inf_diario_fi_202403.zip",
+  "bytes": 10573135,
+  "sha256": "cd58af7e0ad4d8613e7db84fb23d78b96e53cd406280a12f12f55f09aa2318c3",
+  "rows": 517245
+ },
+ {
+  "file": "inf_diario_fi_202404.zip",
+  "bytes": 11663221,
+  "sha256": "1af9b96e5aae87b235aeffc995a6f667dce753c5c98a5f65daa29f6e63c2f326",
+  "rows": 569499
+ },
+ {
+  "file": "inf_diario_fi_202405.zip",
+  "bytes": 11169720,
+  "sha256": "2e16eb801932591be3b4eef2090870f6f5be483de2a97ef50b70feffdce3dd99",
+  "rows": 543625
+ },
+ {
+  "file": "inf_diario_fi_202406.zip",
+  "bytes": 10654099,
+  "sha256": "973d065f3d39d137128bcc196535534962f1fce5e4f25a2d23f05988858df45d",
+  "rows": 517137
+ },
+ {
+  "file": "inf_diario_fi_202407.zip",
+  "bytes": 12212767,
+  "sha256": "bc9409a3e1a4e7b9ff4adbc5fe3fb24bc842fbe2ceb35500ba93b7ed27e777b8",
+  "rows": 593746
+ },
+ {
+  "file": "inf_diario_fi_202408.zip",
+  "bytes": 11669756,
+  "sha256": "6136da4e3baf73977c462eb5a84448364fa937652c747888799f13a926d638dc",
+  "rows": 565953
+ },
+ {
+  "file": "inf_diario_fi_202409.zip",
+  "bytes": 11068754,
+  "sha256": "2621376346c195ce47a1948b999ca05ee64b8a76a8124f9b3fcdd30da8a7a3c8",
+  "rows": 538493
+ },
+ {
+  "file": "inf_diario_fi_202410.zip",
+  "bytes": 12258610,
+  "sha256": "93402772bab6aa59c81f8cf3bbb9e54cf77ef7820ac448009aebf9c70735add8",
+  "rows": 593077
+ },
+ {
+  "file": "inf_diario_fi_202411.zip",
+  "bytes": 10291754,
+  "sha256": "92f64d32c44fc84dd55a8c1d9e73daa2005c1c5f86550aa1765a6f6185c33bab",
+  "rows": 486428
+ },
+ {
+  "file": "inf_diario_fi_202412.zip",
+  "bytes": 11288760,
+  "sha256": "b3c7d68abbc9d10345bbed7fd06d02d7986e835f99b91cdfc19278aaf6b2d7f3",
+  "rows": 539104
+ },
+ {
+  "file": "inf_diario_fi_202501.zip",
+  "bytes": 11771733,
+  "sha256": "5d1860e2739bb05b2fdc0d37a0c1679bfe419c9d22ea82a32b3fd35140062688",
+  "rows": 560718
+ },
+ {
+  "file": "inf_diario_fi_202502.zip",
+  "bytes": 10772849,
+  "sha256": "3812e275e51bf1a9b942a7f00238de4d8a1a9d32b2d3e972423c972422fe8225",
+  "rows": 512125
+ },
+ {
+  "file": "inf_diario_fi_202503.zip",
+  "bytes": 10291286,
+  "sha256": "4415b7871050234c7fef3a622a3fb6131c975ad83c344b1605c6e1776f31d05d",
+  "rows": 488025
+ },
+ {
+  "file": "inf_diario_fi_202504.zip",
+  "bytes": 10833559,
+  "sha256": "956b56781822d0caa6a504ac36cbaad42b455d23b39c6c98f4d0ac068ebf9253",
+  "rows": 508731
+ },
+ {
+  "file": "inf_diario_fi_202505.zip",
+  "bytes": 11318456,
+  "sha256": "32d6027935ca83df168113ca56bd4c776ed70ed145455370fafe4cb7e758442b",
+  "rows": 531278
+ },
+ {
+  "file": "inf_diario_fi_202506.zip",
+  "bytes": 10833460,
+  "sha256": "6cb834789a32a18d62944448c981e5d60b5e9ed36242d8d28f6f412e2926051d",
+  "rows": 516180
+ },
+ {
+  "file": "inf_diario_fi_202507.zip",
+  "bytes": 12306132,
+  "sha256": "c345508feb64863a1b43ace20d534f632f5767a9bd34c3a7935c2f2a11a1da17",
+  "rows": 579610
+ },
+ {
+  "file": "inf_diario_fi_202508.zip",
+  "bytes": 11286329,
+  "sha256": "de0f24d23a2b86cd0f5736e837d2d16dfe0ccc6b8012156b5d84e8fecc787beb",
+  "rows": 527241
+ },
+ {
+  "file": "inf_diario_fi_202509.zip",
+  "bytes": 11804148,
+  "sha256": "5907ab2b5bfd2138636c027b0e8da4eca47d385fc0ba9bf72259689797ecfb8d",
+  "rows": 551719
+ },
+ {
+  "file": "inf_diario_fi_202510.zip",
+  "bytes": 12354423,
+  "sha256": "6b8b700d8ca251c75755b5d0c51daba126eed4ba8b705fdda8fca183fb8079e5",
+  "rows": 577167
+ },
+ {
+  "file": "inf_diario_fi_202511.zip",
+  "bytes": 10343806,
+  "sha256": "4b67be52107576e0d8c51bf5018264eb89e815b4c28207785b0c3254ec3b83cb",
+  "rows": 478449
+ },
+ {
+  "file": "inf_diario_fi_202512.zip",
+  "bytes": 11937340,
+  "sha256": "415363652777dd833ac1060429b4ad8f8f25acff98013477764996ff2fa7012b",
+  "rows": 556401
+ },
+ {
+  "file": "inf_diario_fi_202601.zip",
+  "bytes": 11474246,
+  "sha256": "05be96eb1648909ac54ddc24cbfdca7cd4610c915eec819020fcaafed8ac1734",
+  "rows": 532607
+ },
+ {
+  "file": "inf_diario_fi_202602.zip",
+  "bytes": 9941418,
+  "sha256": "f56b4b0258617389a2f0fb9b3cfa3162719eea80d1fa54fbab434f951c11b087",
+  "rows": 457731
+ },
+ {
+  "file": "inf_diario_fi_202603.zip",
+  "bytes": 12157047,
+  "sha256": "f288f333b0bcdd6a514ad1c91bb8739e0c9109f97c55c8c6ed48053f3bc112b3",
+  "rows": 562042
+ },
+ {
+  "file": "inf_diario_fi_202604.zip",
+  "bytes": 11063508,
+  "sha256": "931dd53dc8e11520328314cfb5a8095e229eef55539a70e3c499c5568a36841a",
+  "rows": 512033
+ },
+ {
+  "file": "inf_diario_fi_202605.zip",
+  "bytes": 11074031,
+  "sha256": "3e35f9a0f51df2fc42b7d48df9395c8cbed854aa6982a95d096e59810a046711",
+  "rows": 511775
+ },
+ {
+  "file": "inf_diario_fi_202606.zip",
+  "bytes": 11632181,
+  "sha256": "51dd017472520927c775c5e16f62b62e2cbca30f5a263bb95c92884862e467d8",
+  "rows": 538620
+ },
+ {
+  "file": "inf_diario_fi_202607.zip",
+  "bytes": 12658271,
+  "sha256": "c73946a872e3f08912082627d81c3ecbd8d0cb849ae71c2054d02aaa51710f9c",
+  "rows": 589383
+ },
+ {
+  "file": "inf_diario_fi_202608.zip",
+  "bytes": 11619770,
+  "sha256": "f5e1e3e8e005b125cd343e18b8dc1e4b4e4535e8caf7359fb14d509c971e6f52",
+  "rows": 538690
+ },
+ {
+  "file": "inf_diario_fi_202609.zip",
+  "bytes": 11640480,
+  "sha256": "c44440f7f0db9e0a1c078bfd7b7d43d31f4b4e00b0d928120ab91d238d7a92d7",
+  "rows": 538923
+ },
+ {
+  "file": "inf_diario_fi_202610.zip",
+  "bytes": 11799021,
+  "sha256": "b78fb7e6c5e2f1f5741123549af61fdb942ac87fb0b01c62f3e160b844cf897f",
+  "rows": 539176
+ },
+ {
+  "file": "inf_diario_fi_202611.zip",
+  "bytes": 10645540,
+  "sha256": "33be30ebc55373c95ccec64badf88e4bd38011dc2ed4141d25c5ce5d2522ce08",
+  "rows": 486924
+ },
+ {
+  "file": "inf_diario_fi_202612.zip",
+  "bytes": 9339451,
+  "sha256": "85b74c777f932b553a498f27d643e3c3ccfaca963bf1f818964e396a8ebaf05d",
+  "rows": 430771
+ }
+]

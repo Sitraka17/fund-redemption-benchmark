@@ -16,7 +16,11 @@ PERIODS = {"development": ((2020, 2023), (2020, 2023)), "rehearsal": ((2020, 202
 HALF_LIVES, SHARES, GROUPS = (1, 2, 4, 12, 26), (0.05, 0.2, 0.5), ("class", "class and zeros")
 WEIGHTS = (0, 0.3, 0.5, 0.7, 1)
 TREES = {"small": dict(leaves=15, trees=200), "middle": dict(leaves=31, trees=300), "big": dict(leaves=63, trees=500)}
-FROZEN = None  # filled in a commit, before the final test
+# chosen on 2020 to 2023, written before the final test
+FROZEN = {
+    0.95: {"scale": (4, 0.05, "class and zeros"), "base": "Mix, 30% fund alone", "trees": "big"},
+    0.99: {"scale": (12, 0.2, "class and zeros"), "base": "Mix, 30% fund alone", "trees": "small"},
+}
 
 
 def mean_loss(d, q, level, mask):
