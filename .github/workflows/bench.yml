@@ -1,0 +1,32 @@
+name: bench
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      period: { type: choice, options: [development, final], default: development }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt && python -m pytest -q
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/cache@v4
+        with: { path: data, key: "cvm-${{ hashFiles('bench/data.py') }}" }
+      - run: pip install -q -r requirements.txt && pip freeze | grep -iE "duckdb|pyarrow|pandas|numpy|scikit|lightgbm|pytest" | tee data-versions.txt
+      - run: python -m bench.data data
+      - run: python -W ignore -m bench.run data ${{ inputs.period || 'development' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: |
+            data/*.json
+            data-versions.txt

@@ -17,7 +17,7 @@ import pyarrow.parquet as pq
 BASE = "https://dados.cvm.gov.br/dados/FI"
 DAILY = f"{BASE}/DOC/INF_DIARIO/DADOS"
 FIRST = 2018
-NUMBERS = ["VL_PATRIM_LIQ", "CAPTC_DIA", "RESG_DIA", "NR_COTST"]
+NUMBERS = ["VL_QUOTA", "VL_PATRIM_LIQ", "CAPTC_DIA", "RESG_DIA", "NR_COTST"]
 
 
 def get(url):
@@ -42,7 +42,7 @@ def table(raw):
     names = t.column_names
     fund = "CNPJ_FUNDO_CLASSE" if "CNPJ_FUNDO_CLASSE" in names else "CNPJ_FUNDO"
     sub = t["ID_SUBCLASSE"] if "ID_SUBCLASSE" in names else pa.nulls(len(t), pa.string())
-    return pa.table({"fund": t[fund], "sub": sub, "day": t["DT_COMPTC"].cast(pa.date32()), "assets": t["VL_PATRIM_LIQ"], "subs": t["CAPTC_DIA"], "reds": t["RESG_DIA"], "holders": t["NR_COTST"]})
+    return pa.table({"fund": t[fund], "sub": sub, "day": t["DT_COMPTC"].cast(pa.date32()), "assets": t["VL_PATRIM_LIQ"], "subs": t["CAPTC_DIA"], "reds": t["RESG_DIA"], "holders": t["NR_COTST"], "price": t["VL_QUOTA"]})
 
 
 def fetch(url, folder):
@@ -78,8 +78,3 @@ if __name__ == "__main__":
     db.execute(f"create view d as select * from '{folder}/daily/*.parquet'")
     for title, sql in REPORT.items():
         print(f"\n## {title}\n{db.execute(sql).df().to_string(index=False)}")
-    print("\n## registers")
-    print((folder / "cad_fi.csv").read_bytes()[:900].decode("latin1"))
-    with zipfile.ZipFile(folder / "registro_fundo_classe.zip") as z:
-        for n in z.namelist():
-            print(n, z.open(n).read(900).decode("latin1"))
