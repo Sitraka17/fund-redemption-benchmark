@@ -56,3 +56,13 @@ Every fund removed and every impossible value is counted in the data report. No 
 ## Changes
 
 - 26 December 2026, after the first development scores and before the final test: I added mixes of the simple methods, with the same correction as machine learning. Without them the comparison was too easy for machine learning. I also added tables by group of funds, and one machine learning model that sees only the past redemptions.
+- 27 December 2026, after two reviews of the code and still before the final test:
+  - A limit can never be above 100 % of the assets. Before, the simple rules could do it, and this helped machine learning.
+  - A fund that closes during the 5 days is now kept, with the money really taken out. Before, it disappeared.
+  - If a fund has subclasses, only the subclasses are added, not the total line.
+  - New simple rules: groups by how often the fund has no redemption, faster scales, money already gone from the assets but not yet paid, and a straight line on the simple forecasts. Settings are chosen for each level.
+  - Machine learning does not see the class of the fund any more, because the register gives the class of today.
+  - Rehearsal: settings chosen on 2020 and 2021 only, scored on 2022 and 2023.
+  - One main test: 95 % loss, one machine learning model against one simple rule, both named before. Success is a gain of at least 3 % and an interval by blocks of 8 dates that stays above zero. All the rest is description.
+  - The rule of 20 % of the net assets is about lines dropped because they are wrong, not about funds outside the question.
+  - The CVM describes the redemptions as paid on the day. A part can be known by the manager before. So this is a forecast of money going out, not of the decision of the investors.

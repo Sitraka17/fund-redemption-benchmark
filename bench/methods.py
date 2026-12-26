@@ -1,6 +1,7 @@
 """The four methods. For the column k (one forecast day), only the columns before k of y are known."""
 import lightgbm as lgb
 import numpy as np
+from sklearn.linear_model import QuantileRegressor
 
 LEVELS = (0.95, 0.99)
 YEAR = 50  # forecast days in one year
@@ -21,15 +22,31 @@ def own(d, level, window=2 * YEAR):
     return out
 
 
-def pooled(d, level, scale=None, window=YEAR):
-    """Quantile of all the funds of the class in the last year, times the scale of the fund."""
+def zero_groups(d):
+    """Class of the fund and how often it had no redemption in the last year: never, sometimes, often, nearly always."""
+    y, out = d["y"], np.repeat(4 * d["klass"][:, None], d["y"].shape[1], 1)
+    for k in range(1, y.shape[1]):
+        v = y[:, max(0, k - YEAR):k]
+        n = (~np.isnan(v)).sum(1)
+        out[:, k] += np.digitize((v == 0).sum(1) / np.maximum(n, 1), [0.1, 0.5, 0.9])
+    return out
+
+
+def pooled(d, level, scale=None, groups=None, window=YEAR, small=500):
+    """Quantile of the similar funds in the last year, times the scale of the fund. Never above 100 %."""
     y, out = d["y"], np.full(d["y"].shape, np.nan, "float32")
     s = np.ones_like(y) if scale is None else scale
     r = np.where(d["keep"], y / s, np.nan)
+    klass = np.repeat(d["klass"][:, None], y.shape[1], 1)
     for k in range(YEAR, y.shape[1]):
-        for c in np.unique(d["klass"]):
-            g = d["klass"] == c
-            out[g, k] = upper(r[g, max(0, k - window):k].reshape(1, -1), level)[0] * s[g, k]
+        past = r[:, max(0, k - window):k]
+        for g in (klass,) if groups is None else (klass, groups):
+            then, known = g[:, max(0, k - window):k], ~np.isnan(past)
+            for c in np.unique(g[:, k]):
+                v = past[known & (then == c)]
+                if len(v) >= (small if g is groups else 1):
+                    now = g[:, k] == c
+                    out[now, k] = np.minimum(upper(v[None], level)[0] * s[now, k], 1)
     return out
 
 
@@ -75,11 +92,29 @@ def table(d, simple):
         old = lambda m: np.pad(m, ((0, 0), (w + 1, 0)))[:, : m.shape[1]]
         s, q = lag(c) - old(c), lag(n) - old(n)
         x[f"mean_{w}"] = np.divide(s, q, out=np.full(y.shape, np.nan), where=q > 0)
-    x["class"] = np.repeat(d["klass"][:, None], y.shape[1], 1)
     x["week_of_month"] = np.repeat(((d["days"].day - 1) // 7).to_numpy()[None], len(y), 0)
     x["month"] = np.repeat(d["days"].month.to_numpy()[None], len(y), 0)
     x.update(simple)
     return np.stack([np.asarray(v, "float32") for v in x.values()], -1), list(x)
+
+
+def linear(d, columns, level, years, history=3 * YEAR, calibration=26, sample=20_000):
+    """A straight line between the simple forecasts: is a complex model needed?"""
+    y, x = d["y"], np.stack(columns, -1)
+    out = np.full(y.shape, np.nan, "float32")
+    ok = d["keep"] & ~np.isnan(y) & ~np.isnan(x).any(-1)
+    k = np.arange(y.shape[1])
+    for year in years:
+        first = np.flatnonzero(d["days"].year == year)[0]
+        fit = np.argwhere(ok & (k < first - calibration) & (k >= first - calibration - history))
+        fit = fit[np.random.default_rng(1).permutation(len(fit))[:sample]]
+        i, j = fit.T
+        m = QuantileRegressor(quantile=level, alpha=0, solver="highs").fit(100 * x[i, j], 100 * y[i, j])
+        now = ~np.isnan(x).any(-1) & np.asarray(d["days"].year == year)
+        cal = ok & (k >= first - calibration) & (k < first)
+        factor = upper((y[cal] / np.maximum(m.predict(100 * x[cal]) / 100, 1e-4))[None], level)[0]
+        out[now] = np.clip(np.maximum(m.predict(100 * x[now]) / 100, 1e-4) * factor, 0, 1)
+    return out
 
 
 def learned(d, x, level, years, leaves=31, trees=300, calibration=26, history=3 * YEAR):

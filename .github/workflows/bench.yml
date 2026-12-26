@@ -3,7 +3,7 @@ on:
   push:
   workflow_dispatch:
     inputs:
-      period: { type: choice, options: [development, final], default: development }
+      period: { type: choice, options: [development, rehearsal, final], default: development }
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -15,6 +15,10 @@ jobs:
   bench:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        period: ${{ github.event_name == 'push' && fromJSON('["development", "rehearsal"]') || fromJSON(format('["{0}"]', inputs.period)) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,10 +27,10 @@ jobs:
         with: { path: data, key: "cvm-${{ hashFiles('bench/data.py') }}" }
       - run: pip install -q -r requirements.txt && pip freeze | grep -iE "duckdb|pyarrow|pandas|numpy|scikit|lightgbm|pytest" | tee data-versions.txt
       - run: python -m bench.data data
-      - run: python -W ignore -m bench.run data ${{ inputs.period || 'development' }}
+      - run: python -W ignore -m bench.run data ${{ matrix.period }}
       - uses: actions/upload-artifact@v4
         with:
-          name: results
+          name: results-${{ matrix.period }}
           path: |
             data/*.json
             data-versions.txt
