@@ -52,7 +52,9 @@ Daily reports of Brazilian funds, published by the CVM (the Brazilian securities
 I use Brazil because I found no free daily redemptions, fund by fund, for Luxembourg or France.
 So these numbers are not a calibration for a European fund. Only the comparison of methods can travel, and this has to be tested.
 
-The repository holds no data. `bench/data.py` downloads it and writes the size and the SHA-256 of each file in `results/manifest.json`.
+The table behind the scores is on Hugging Face: [SitrakaForler/fund-redemptions-5-days](https://huggingface.co/datasets/SitrakaForler/fund-redemptions-5-days), 1.3 million lines, funds numbered and not named.
+
+This repository holds no data. `bench/data.py` downloads it and writes the size and the SHA-256 of each file in `results/manifest.json`.
 No fund is named in the results.
 
 ## Method in short
