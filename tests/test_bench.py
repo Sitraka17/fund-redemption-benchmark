@@ -120,3 +120,22 @@ def test_subclasses_are_not_counted_twice(tmp_path):
 def test_no_limit_above_everything(d):
     d["y"][:20] = 1
     assert all(np.nanmax(q) <= 1 for q in forecasts(d, 0.99).values())
+
+
+def test_a_pretrained_model_never_sees_the_future(d):
+    from bench.zero_shot import run
+
+    seen = []
+
+    def last_values(past):
+        seen.append(past.shape[1])
+        return np.stack([np.nanmax(past[:, -50:], 1), np.nanmax(past, 1)], -1)
+
+    columns = [100, 103, 150]
+    before, n, _ = run(d, last_values, columns)
+    assert seen == columns and n == 3 * len(d["y"])
+    d["y"] = d["y"].copy()
+    d["y"][:, 100:] = 0.9
+    after, _, _ = run(d, last_values, columns)
+    assert np.array_equal(before[:, 100], after[:, 100]) and not np.array_equal(before[:, 103], after[:, 103])
+    assert np.isnan(before[:, 101]).all()

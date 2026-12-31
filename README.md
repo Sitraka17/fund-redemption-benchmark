@@ -45,6 +45,51 @@ I looked at where the 6.6 % comes from. It is not everywhere.
 
 All the groups are in `results/final.json`.
 
+## Pretrained forecasting models
+
+After the main test I added 8 pretrained forecasting models: Chronos-3 and Chronos-2 from Amazon, Timestral from Mistral AI.
+They read the past redemptions of the fund and nothing else. I did not train them on these funds. I use them as they come, with the default options. Their limit is only kept between 0 and 100 % of the assets, as for every method.
+The rules were written in the protocol before their first run, and 2024 to 2026 ran one time.
+Gradient boosting is the machine learning of Table 1.
+
+- At 95 %, the 8 models are at the level of gradient boosting, which was trained on these funds. The best one, Timestral 123M, removes 7.5 % of the loss of the rule to beat (6.5 to 8.5). Gradient boosting removes 6.6 % (5.8 to 7.4). The intervals overlap, so I do not say that one is better.
+- With past redemptions only, gradient boosting gets 7 summaries of them, for the fund and for its class, and removes 4.1 % (3.3 to 5.0). The pretrained models read the whole series of the fund and remove 6.1 to 7.5 %.
+- At 99 %, the three Chronos-3 and the two big Timestral are level with gradient boosting (3.2 to 3.6 %, against 3.6 %). Chronos-2 and Timestral 5M are not clearly better than the simple rule.
+- Without any correction, 4.5 to 5.9 % of the periods are above the 95 % limit, so their limits are close to honest. At 99 % less so: 1.0 to 1.8 % for a target of 1 %. With the correction that the other methods get, it is 4.9 to 5.1 % and 1.0 %. The loss does not change much, except for Chronos-3 small at 95 %: it goes from 6.8 % to 5.7 %.
+- Bigger is not always better. Chronos-3 small is not ahead of Chronos-3 tiny (6.8 against 7.3 %, the intervals overlap) and it needed 55 hours of a free machine against 6. For Timestral the order follows the size up to 123M. Timestral 5M needed 20 minutes.
+- The gain is in the same place as for gradient boosting: 12.6 to 14.3 % for fixed income funds (13.0 % for gradient boosting), 1.5 to 2.9 % for equity funds (2.2 %).
+
+![Figure 2](results/zero_shot.png)
+
+**Figure 2.** Pretrained models as they come, not trained here, next to the methods of the main test. Final test 2024 to 2026, 95 % intervals from a bootstrap on blocks of 8 dates.
+
+**Table 2.** Pretrained models as they come, final test 2024 to 2026. "Removed" is the loss removed against the rule to beat. "Hours" is the time for 659 000 forecasts on a machine with 4 processors and no graphics card.
+
+| Method | Size | Loss at 95 % | Removed | Above | Loss at 99 % | Removed | Above | Hours |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Timestral 123M | 123M | 37.26 | 7.5 % (6.5 to 8.5) | 5.41 % | 19.88 | 3.3 % (1.3 to 5.1) | 1.43 % | 7.6 |
+| Timestral 209M | 209M | 37.32 | 7.4 % (6.3 to 8.3) | 5.13 % | 19.89 | 3.2 % (1.1 to 5.3) | 1.27 % | 12.0 |
+| Chronos-3 mini | 46M | 37.33 | 7.3 % (6.3 to 8.3) | 4.76 % | 19.85 | 3.4 % (1.4 to 5.4) | 1.00 % | 13.0 |
+| Chronos-3 tiny | 25M | 37.34 | 7.3 % (6.3 to 8.3) | 5.21 % | 19.81 | 3.6 % (1.5 to 5.6) | 1.22 % | 6.1 |
+| Timestral 28M | 28M | 37.40 | 7.2 % (6.1 to 8.1) | 5.62 % | 20.07 | 2.3 % (0.2 to 4.3) | 1.56 % | 1.3 |
+| Chronos-3 small | 156M | 37.55 | 6.8 % (5.7 to 7.8) | 4.54 % | 19.86 | 3.3 % (1.4 to 5.2) | 1.01 % | 55.2 |
+| Timestral 5M | 5M | 37.56 | 6.8 % (5.7 to 7.8) | 5.88 % | 20.22 | 1.6 % (-0.6 to 3.6) | 1.79 % | 0.3 |
+| Chronos-2 | 120M | 37.81 | 6.1 % (5.1 to 7.1) | 5.58 % | 20.35 | 1.0 % (-1.1 to 2.8) | 1.50 % | 5.5 |
+| Gradient boosting, all the columns | | 37.61 | 6.6 % (5.8 to 7.4) | 5.06 % | 19.81 | 3.6 % (2.2 to 4.8) | 0.97 % | |
+| Gradient boosting, past redemptions only | | 38.62 | 4.1 % (3.3 to 5.0) | 5.37 % | 20.01 | 2.6 % (1.8 to 3.4) | 0.98 % | |
+| Mix of the two (rule to beat) | | 40.29 | 0 | 4.92 % | 20.55 | 0 | 0.88 % | |
+
+What this does not say:
+
+- I have no test of a pretrained model directly against gradient boosting, or between two pretrained models. Each one is compared with the simple rule.
+- The models are scored on 546 168 forecasts, against 546 169 in the main test. The panel is not built exactly the same each time: from the same files, the number of forecasts made differs by 1 or 2 out of 659 000 between two machines. I have not found the line of code yet. The losses of the simple rules differ by less than 0.0001 from the main test.
+- The models came out in 2025 and 2026, and the data of the CVM is public. So a model may have seen these funds, also in the test years. I did not find the CVM in the list of sources of Chronos-3, which stops on 15 January 2025. The card of Timestral gives no list. I cannot check what a model has really seen.
+- The two biggest Chronos-3 need a graphics card and are not here. TimesFM 3.0 stops at 90 % and its license is non-commercial.
+
+The lines with the correction and the gain by class of funds are in `results/zero_shot.json`. The same table, with the corrected lines, is on Hugging Face: [SitrakaForler/fund-redemption-benchmark](https://huggingface.co/spaces/SitrakaForler/fund-redemption-benchmark).
+
+To add a model, open a pull request that adds it to `bench/zero_shot.py`. Every model runs on the same machine with the same code.
+
 ## Data
 
 Daily reports of Brazilian funds, published by the CVM (the Brazilian securities regulator) on dados.cvm.gov.br under the Open Database License. From 2018 to December 2026.
@@ -78,6 +123,16 @@ python -m bench.run data development
 pip install matplotlib
 python -m bench.figure
 ```
+
+The pretrained models:
+
+```
+pip install -r requirements-zero-shot.txt
+python -m bench.zero_shot data amazon/chronos-3-tiny 2023-06-01 2026-12-31 0 1
+python -m bench.leaderboard data
+```
+
+One model on all the days takes hours (Table 2). The weights are pinned in `bench/zero_shot.py`. The scores go to `data/zero_shot.json`.
 
 The download is about 1 GB. The development run takes about 15 minutes on 4 cores.
 `rehearsal` chooses the settings on 2020 and 2021 and scores 2022 and 2023. `final` uses the frozen settings on 2024 to 2026.

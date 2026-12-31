@@ -30,7 +30,8 @@ jobs:
         with: { path: data, key: "cvm-${{ hashFiles('bench/data.py') }}" }
       - run: pip install -q -r requirements.txt -r requirements-zero-shot.txt
       - run: python -m bench.data data > /dev/null
-      - run: python -W ignore -m bench.zero_shot data ${{ matrix.job.model }} ${{ inputs.first }} ${{ inputs.last }} ${{ matrix.job.part }} ${{ matrix.job.parts }}
+      - run: python -W ignore -m bench.zero_shot data ${{ matrix.job.model }} "$FIRST" "$LAST" ${{ matrix.job.part }} ${{ matrix.job.parts }}
+        env: { FIRST: "${{ inputs.first }}", LAST: "${{ inputs.last }}" }
       - uses: actions/upload-artifact@v4
         with:
           name: zero-shot-${{ matrix.job.name }}-${{ matrix.job.part }}
@@ -50,6 +51,7 @@ jobs:
       - run: python -m bench.data data > /dev/null
       - uses: actions/download-artifact@v4
         with: { path: data, pattern: zero-shot-*, merge-multiple: true }
+      - run: test "${{ needs.forecast.result }}" = success
       - run: python -W ignore -m bench.leaderboard data
       - uses: actions/upload-artifact@v4
         with: { name: leaderboard, path: data/zero_shot.json }

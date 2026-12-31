@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fund redemption benchmark: leaderboard</title>
+<meta name="description" content="How much money can leave a fund in the next 5 trading days? Simple rules, gradient boosting and pretrained forecasting models on the same test.">
+<style>{css}</style>
+</head>
+<body>
+<main>
+<h1>Fund redemption benchmark</h1>
+<p class="lead">How much money can leave a fund in the next 5 trading days?</p>
+<p class="by">Sitraka FORLER. Final test on 2024 to 2026: {forecasts} forecasts, {funds} funds, {dates} dates.</p>
+
+<p>Each method gives a limit for every fund, every 5 trading days. The limit at 95 % should be broken 1 time out of 20, the limit at 99 % 1 time out of 100, on days the method has never seen. A limit that is too high costs as well, so the score punishes both sides.</p>
+<p>The pretrained models read the past redemptions of the fund and nothing else. I did not train them on these funds. Each one has two lines: the limit as it comes, and the limit with the correction that the other methods also get.</p>
+<p><b>What it shows.</b> At 95 %, the 8 pretrained models are at the level of gradient boosting trained on these funds. The intervals overlap, so I do not say that one is better. Gradient boosting with past redemptions only is behind them. A bigger model is not always better here.</p>
+<div class="key">{key}</div>
+
+{table95}
+<p class="note">The interval is a 95 % interval from a bootstrap on blocks of 8 dates, because funds move together. The grey line is the rule to beat. An arrow is a point outside the picture.</p>
+
+{table99}
+
+<h2>How the test is made</h2>
+<ul>
+<li>Data: daily reports of Brazilian funds, published by the CVM under the Open Database License. I found no free daily redemptions, fund by fund, for Luxembourg or France.</li>
+<li>Target: redemptions of the next 5 trading days divided by the net assets of today. The periods never overlap.</li>
+<li>Funds: at least 50 investors, 10 million reais and 250 trading days of history, known on the day of the forecast. No fund is named.</li>
+<li>The protocol was written before any score. The settings were frozen in a commit, then 2024 to 2026 ran one time.</li>
+<li>The pretrained models were added after the main test. Their rules were also written before their first run: all the history of the fund, default options, nothing chosen on the data.</li>
+</ul>
+
+<h2>Add a model</h2>
+<p>Every model runs on the same free machine, with the same code. To add one, open a pull request on GitHub that adds it to <code>bench/zero_shot.py</code>. It must give a 95 % and a 99 % limit, and its maker must say what data it was trained on.</p>
+<pre>pip install -r requirements.txt -r requirements-zero-shot.txt
+python -m bench.data data
+python -m bench.zero_shot data amazon/chronos-3-tiny 2023-06-01 2026-12-31 0 1
+python -m bench.leaderboard data</pre>
+
+<h2>Limits</h2>
+<ul>
+<li>One country, one period. These numbers are not a calibration for a European fund. Only the comparison of methods can travel, and this has to be tested.</li>
+<li>The CVM gives the day when the redemption is paid. With a long notice period the manager already knows a part of it.</li>
+<li>No pretrained model is tested directly against gradient boosting. Each method is compared with the rule to beat.</li>
+<li>The pretrained models are scored on 546 168 forecasts, against 546 169 in the main test. The panel is not built exactly the same each time, by 1 or 2 forecasts out of 659 000.</li>
+<li>The two biggest Chronos-3 need a graphics card and are not here. TimesFM 3.0 stops at 90 % and its license is non-commercial.</li>
+<li>The models came out in 2025 and 2026, and the data of the CVM is public. So a model may have seen these funds, also in the test years. I did not find the CVM in the list of sources of Chronos-3. The card of Timestral gives no list.</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li>Code, protocol and results: <a href="https://github.com/Sitraka17/fund-redemption-benchmark">github.com/Sitraka17/fund-redemption-benchmark</a></li>
+<li>The table behind the scores: <a href="https://huggingface.co/datasets/SitrakaForler/fund-redemptions-5-days">SitrakaForler/fund-redemptions-5-days</a></li>
+</ul>
+</main>
+</body>
+</html>
