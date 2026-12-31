@@ -68,3 +68,9 @@ Every fund removed and every impossible value is counted in the data report. No 
   - The CVM describes the redemptions as paid on the day. A part can be known by the manager before. So this is a forecast of money going out, not of the decision of the investors.
 - 27 December 2026, frozen before the final test. Main test: at 95 %, "Machine learning, big" against "Mix, 30% fund alone" on 2024 to 2026. The settings are in `FROZEN` in `bench/run.py`. On 2020 to 2023 the gain was 4.5 % (3.6 to 5.4). In the rehearsal on 2022 and 2023 it was 3.8 % (3.2 to 4.4). The final test runs once.
 - 27 December 2026, final test. It ran one time, on commit 7265a09. At 95 % the gain is 6.6 % (5.8 to 7.4), so the main test passes. At 99 % it is 3.6 % (2.2 to 4.8), which I only describe. The numbers are in `results/final.json`. Nothing was changed in the methods after this run.
+- 31 December 2026, after the final test, written before the first run: a second table with pretrained forecasting models, used as they are.
+  - Models: Chronos-3 (tiny, mini, small), Chronos-2, Timestral (5M, 28M, 123M, 209M). They give a 95 % and a 99 % limit themselves. They run on a free machine without a graphics card, so the two biggest Chronos-3 are not in the table. TimesFM 3.0 stops at 90 % and its licence is non commercial, so it is not in the table either.
+  - Each model reads the past redemptions of the fund, all of them, and nothing else. Default options. No setting is chosen on the data.
+  - Two lines for each model: the limit as it comes, and the limit with the same correction as the other methods (the last 26 forecast days before each year).
+  - Same forecasts, same score and same base as the main test: "Mix, 30% fund alone". The code is tried on a few days of 2021 first. Then 2024 to 2026 runs once.
+  - This is description. The main test and its result do not change.

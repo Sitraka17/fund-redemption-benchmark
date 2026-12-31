@@ -1,0 +1,37 @@
+name: zero shot
+on:
+  workflow_dispatch:
+    inputs:
+      first: { default: "2021-06-01" }
+      last: { default: "2021-06-10" }
+      plan: { type: choice, options: [try, full], default: try }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: python -m bench.plan ${{ inputs.plan }} >> "$GITHUB_OUTPUT"
+  forecast:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/cache/restore@v4
+        with: { path: data, key: "cvm-${{ hashFiles('bench/data.py') }}" }
+      - run: pip install -q -r requirements.txt -r requirements-zero-shot.txt
+      - run: python -m bench.data data > /dev/null
+      - run: python -W ignore -m bench.zero_shot data ${{ matrix.job.model }} ${{ inputs.first }} ${{ inputs.last }} ${{ matrix.job.part }} ${{ matrix.job.parts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zero-shot-${{ matrix.job.name }}-${{ matrix.job.part }}
+          path: data/zero_shot_*.npz
