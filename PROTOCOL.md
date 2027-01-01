@@ -75,3 +75,8 @@ Every fund removed and every impossible value is counted in the data report. No 
   - Same forecasts, same score and same base as the main test: "Mix, 30% fund alone". The code is tried on a few days of 2021 first. Then 2024 to 2026 runs once.
   - This is description. The main test and its result do not change.
 - 31 December 2026, the pretrained models ran one time on 2024 to 2026, on commit 4cc6649. No forecast and no score was changed after the run. After it I only moved the loop of `bench/zero_shot.py` into a function, to test that a model never sees the future, and I pinned the weights that were used. At 95 % they remove 6.1 to 7.5 % of the loss of the base as they come, and 5.7 to 7.4 % with the correction, against 6.6 % for machine learning. The numbers are in `results/zero_shot.json`. They are scored on 546 168 forecasts, against 546 169 in the main test: the panel is not built exactly the same each time, by 1 or 2 forecasts.
+- 1 January 2027, written before the run: the pretrained models on the weeks of March 2020.
+  - Dates: 20 February to 15 April 2020, the group that is already in the development tables. On these weeks machine learning did not beat the base (gain of -0.4 % at 95 % and -8.6 % at 99 %, in `results/development.json`).
+  - Same 8 models, same weights, same options, same base. Only the limit as it comes: the correction needs 26 forecast days that are not computed here.
+  - It runs once. The numbers go to `results/zero_shot_2020.json`.
+  - This is description, on 9 dates or so. 2020 is before the end of the training data of these models, so a model may have seen these weeks. The 2024 to 2026 tables do not change.
