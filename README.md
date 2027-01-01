@@ -90,6 +90,32 @@ The lines with the correction and the gain by class of funds are in `results/zer
 
 To add a model, open a pull request that adds it to `bench/zero_shot.py`. Every model runs on the same machine with the same code.
 
+### The weeks of March 2020
+
+I wrote this test in the protocol before the run. 20 February to 15 April 2020: 17 640 forecasts, 2 597 funds, only 7 dates. On these weeks gradient boosting did not beat the rule.
+
+**Table 3.** Loss removed against the rule to beat, and how often the limit was broken. The interval comes from drawing the funds again, because 7 dates are too few for blocks of dates.
+
+| Method | Loss removed at 95 % | Above, target 5 % | Loss removed at 99 % | Above, target 1 % |
+|---|---:|---:|---:|---:|
+| Chronos-3 mini | +4.7 % (+2.8 to +6.7) | 6.9 % | +2.2 % (-3.1 to +7.4) | 1.6 % |
+| Chronos-3 tiny | +4.2 % (+2.4 to +6.0) | 7.6 % | +2.9 % (-1.5 to +7.6) | 1.7 % |
+| Chronos-3 small | +3.9 % (+2.0 to +6.2) | 6.9 % | +1.1 % (-4.0 to +6.2) | 1.9 % |
+| Timestral 209M | +2.7 % (+0.7 to +4.8) | 8.9 % | -2.4 % (-8.2 to +3.8) | 2.9 % |
+| Timestral 28M | +1.8 % (-0.1 to +3.9) | 9.6 % | -6.0 % (-12.5 to +0.0) | 3.4 % |
+| Timestral 123M | +1.7 % (-0.2 to +3.7) | 9.4 % | -4.6 % (-10.2 to +0.9) | 3.2 % |
+| Chronos-2 | +1.3 % (-0.6 to +3.3) | 9.3 % | -4.0 % (-9.7 to +1.6) | 2.9 % |
+| Rule to beat | 0 | 7.9 % | 0 | 1.5 % |
+| Gradient boosting, all columns | -0.4 % | 8.4 % | -8.6 % | 1.5 % |
+| Timestral 5M | -0.5 % (-2.1 to +1.3) | 10.6 % | -11.0 % (-16.7 to -5.9) | 4.1 % |
+
+- Every method breaks its limit too often in these weeks. Nothing here gives a safe limit in a crisis.
+- At 95 % the three Chronos-3 models still remove about 4 % of the loss. The Timestral models lose most of their lead.
+- At 99 % no model is clearly better than the simple rule, and the smallest one is clearly worse.
+- 7 dates is very little. And 2020 is before the end of the training data of these models, so a model may have seen these weeks. I read this table as a warning, not as a ranking.
+
+The numbers are in `results/zero_shot_2020.json`.
+
 ## Data
 
 Daily reports of Brazilian funds, published by the CVM (the Brazilian securities regulator) on dados.cvm.gov.br under the Open Database License. From 2018 to December 2026.
