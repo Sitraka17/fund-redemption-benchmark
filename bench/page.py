@@ -1,4 +1,4 @@
-"""python -m bench.page [folder] : the leaderboard, one HTML page, from results/final.json and results/zero_shot.json."""
+"""python -m bench.page [folder] : the leaderboard, one HTML page, from the files in results."""
 import html
 import json
 import sys
@@ -47,7 +47,7 @@ small{display:block;color:#5c5c5c;font-size:12px;line-height:1.35}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin:10px 0 0}
 .note{font-size:13px;color:#5c5c5c}
 pre{background:#f4f4f4;padding:10px 12px;overflow-x:auto;font:13px/1.45 Menlo,Consolas,monospace;margin:0 0 10px}
-@media(max-width:640px){table th:nth-child(2),table td:nth-child(2){width:50%}td,th{padding:6px 3px}.plot,th small{display:none}body{font-size:14px}td,th{padding:6px 4px}h1{font-size:22px}}
+@media(max-width:640px){table th:nth-child(2),table td:nth-child(2){width:50%}td,th{padding:6px 3px}.plot,th small{display:none}.crisis th small{display:block;white-space:normal}.crisis th:nth-child(2),.crisis td:nth-child(2){width:34%}.crisis td:first-child,.crisis th:first-child{display:none}body{font-size:14px}td,th{padding:6px 4px}h1{font-size:22px}}
 """
 
 
@@ -84,12 +84,35 @@ def table(number, level, final, zero):
             f'<th class="plot"></th><th>Above<small>target {target:.0f} %</small></th></tr></thead><tbody>{"".join(body)}</tbody></table>')
 
 
+def crisis(number, zero, development, window="20 February to 15 April 2020"):
+    """The weeks of March 2020, both limits in one table. Interval by funds: 7 dates are too few for blocks of dates."""
+    out = [(name, maker, PRETRAINED, zero["0.95"]["methods"][k], zero["0.99"]["methods"][k]) for k, (name, maker) in MODELS.items()]
+    out.append(("Mix of the two", "the rule to beat", RULE, zero["0.95"]["methods"]["Mix, 30% fund alone"], zero["0.99"]["methods"]["Mix, 30% fund alone"]))
+    out.sort(key=lambda r: r[3]["loss"])
+    learned = [development[lv]["groups"][window] for lv in ("0.95", "0.99")]
+    cell = lambda m: f"{m['gain']:+.1f} %<small>{m['interval_funds'][0]:+.1f} to {m['interval_funds'][1]:+.1f}</small>"
+    body = []
+    for name, note, color, a, b in out:
+        base = name == "Mix of the two"
+        body.append(f'<tr{" class=base" if base else ""}><td></td><td><span class="dot" style="background:{color}"></span>{html.escape(name)}<small>{html.escape(note)}</small></td>'
+                    f'<td>{"0" if base else cell(a)}</td><td>{a["above"]:.1f} %</td><td>{"0" if base else cell(b)}</td><td>{b["above"]:.1f} %</td></tr>')
+        if base:
+            body.append(f'<tr><td></td><td><span class="dot" style="background:{LEARNED}"></span>Gradient boosting, all the columns<small>LightGBM, from the development tables</small></td>'
+                        f'<td>{learned[0]["gain"]:+.1f} %</td><td>{learned[0]["above"]:.1f} %</td><td>{learned[1]["gain"]:+.1f} %</td><td>{learned[1]["above"]:.1f} %</td></tr>')
+    n = zero["0.95"]
+    return (f'<table class="crisis"><caption><b>Table {number}.</b> 20 February to 15 April 2020: {n["forecasts"]:,} forecasts|| {n["funds"]:,} funds|| {n["dates"]} dates. '.replace(",", " ").replace("||", ",")
+            + 'Loss removed against the rule to beat, with an interval from drawing the funds again. Above is how often the limit was broken.</caption>'
+            '<thead><tr><th></th><th>Method</th><th>Loss removed<small>95 % limit</small></th><th>Above<small>target 5 %</small></th><th>Loss removed<small>99 % limit</small></th><th>Above<small>target 1 %</small></th></tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table>')
+
+
 def main(folder="results"):
     final, zero = json.load(open("results/final.json")), json.load(open(f"{folder}/zero_shot.json"))
     n = final["0.95"]
     key = "".join(f'<span><span class="dot" style="background:{c}"></span>{t}</span>' for c, t in KIND.items())
     text = Path("bench/page.html").read_text()
     page = text.replace("{css}", CSS).replace("{key}", key).replace("{table95}", table(1, "0.95", final, zero)).replace("{table99}", table(2, "0.99", final, zero))
+    page = page.replace("{table2020}", crisis(3, json.load(open("results/zero_shot_2020.json")), json.load(open("results/development.json"))))
     page = page.replace("{forecasts}", f"{n['forecasts']:,}".replace(",", " ")).replace("{funds}", f"{n['funds']:,}".replace(",", " ")).replace("{dates}", str(n["dates"]))
     Path("leaderboard").mkdir(exist_ok=True)
     Path("leaderboard/index.html").write_text(page)
